@@ -1,0 +1,42 @@
+<div class="container my-4" style="max-width: 600px">
+  <h2 class="mb-4">Įmonės registracija</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="mb-3">
+      <label for="name" class="form-label">Įmonės pavadinimas *</label>
+      <input id="name" class="form-control" formControlName="name" [class.is-invalid]="invalid('name')" />
+      <div class="invalid-feedback">Laukas privalomas, 2–30 simbolių.</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="code" class="form-label">Įmonės kodas</label>
+      <input id="code" class="form-control" formControlName="code" [class.is-invalid]="invalid('code')" />
+      <div class="invalid-feedback">Tik skaičiai.</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="vatCode" class="form-label">PVM registracijos kodas</label>
+      <input id="vatCode" class="form-control" formControlName="vatCode" [class.is-invalid]="invalid('vatCode')" />
+      <div class="invalid-feedback">Skaičiai arba LT[skaičiai].</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="address" class="form-label">Adresas</label>
+      <input id="address" class="form-control" formControlName="address" />
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">El. pašto adresas *</label>
+      <input id="email" type="email" class="form-control" formControlName="email" [class.is-invalid]="invalid('email')" />
+      <div class="invalid-feedback">Įveskite validų el. pašto adresą.</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="phone" class="form-label">Telefonas</label>
+      <input id="phone" class="form-control" formControlName="phone" placeholder="+37065312345" [class.is-invalid]="invalid('phone')" />
+      <div class="invalid-feedback">Formatas: +37065312345, 10–12 simbolių.</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registruotis</button>
+  </form>
+</div>

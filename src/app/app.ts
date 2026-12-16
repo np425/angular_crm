@@ -1,12 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CompanyForm } from './company-form/company-form';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [CompanyForm],
   selector: 'app-root',
-  styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('crm');
-}
+export class App {}
