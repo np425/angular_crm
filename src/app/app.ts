@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { CompanyForm } from './company-form/company-form';
+import { CompanyList } from './components/company-list/company-list';
 
 @Component({
-  imports: [CompanyForm],
+  imports: [CompanyList],
   selector: 'app-root',
   templateUrl: './app.html',
 })

@@ -1,0 +1,79 @@
+<div class="container my-4">
+  <h1 class="h3 mb-3">Įmonės</h1>
+
+  @if (successMessage(); as message) {
+    <div class="alert alert-success alert-dismissible" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" aria-label="Uždaryti" (click)="successMessage.set(null)"></button>
+    </div>
+  }
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Pavadinimas</th>
+          <th>Įmonės kodas</th>
+          <th>PVM kodas</th>
+          <th>Adresas</th>
+          <th>El. paštas</th>
+          <th>Telefonas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td colspan="6" class="p-0">
+            <button type="button" class="btn btn-link w-100 text-start text-decoration-none px-2 py-2" (click)="openPanel()">
+              + Pridėti naują įmonę
+            </button>
+          </td>
+        </tr>
+
+        @if (loading()) {
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              Kraunama...
+            </td>
+          </tr>
+        } @else if (error(); as message) {
+          <tr>
+            <td colspan="6">
+              <div class="alert alert-danger d-flex justify-content-between align-items-center mb-0" role="alert">
+                {{ message }}
+                <button type="button" class="btn btn-sm btn-outline-danger" (click)="reload()">Bandyti dar kartą</button>
+              </div>
+            </td>
+          </tr>
+        } @else {
+          @for (company of companies(); track company.id) {
+            <tr class="company-row" tabindex="0" (click)="openPanel(company)" (keydown.enter)="openPanel(company)">
+              <td>{{ company.name }}</td>
+              <td>{{ company.code || '—' }}</td>
+              <td>{{ company.vatCode || '—' }}</td>
+              <td>{{ company.address || '—' }}</td>
+              <td>{{ company.email }}</td>
+              <td>{{ company.phone || '—' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="text-center text-muted py-4">Įmonių dar nėra.</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel-backdrop" [class.open]="panelOpen()" (click)="closePanel()"></div>
+
+<aside class="panel bg-body shadow" [class.open]="panelOpen()" [attr.inert]="panelOpen() ? null : ''">
+  <div class="d-flex justify-content-between align-items-center border-bottom p-3">
+    <h2 class="h5 mb-0">{{ editing() ? 'Redaguoti įmonę' : 'Nauja įmonė' }}</h2>
+    <button type="button" class="btn-close" aria-label="Uždaryti" (click)="closePanel()"></button>
+  </div>
+  <div class="p-3">
+    <app-company-form (saved)="onSaved($event)" />
+  </div>
+</aside>
