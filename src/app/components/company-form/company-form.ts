@@ -2,6 +2,7 @@ import { Component, inject, output, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Company } from '../../models/company';
 import { CompanyService } from '../../services/company.service';
+import { dbErrorMessage } from '../../utils/error-messages';
 
 @Component({
   selector: 'app-company-form',
@@ -56,9 +57,9 @@ export class CompanyForm {
         this.saving.set(false);
         this.saved.emit({ company, created: !id });
       },
-      error: () => {
+      error: (err) => {
         this.saving.set(false);
-        this.errorMessage.set('Nepavyko išsaugoti įmonės. Bandykite dar kartą.');
+        this.errorMessage.set(dbErrorMessage(err, 'Nepavyko išsaugoti įmonės. Bandykite dar kartą.'));
       },
     });
   }

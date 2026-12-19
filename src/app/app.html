@@ -1,1 +1,13 @@
-<app-company-list />
+<nav class="navbar bg-body-tertiary border-bottom">
+  <div class="container">
+    <span class="navbar-brand">Mini CRM</span>
+    @if (auth.user(); as user) {
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-muted small">{{ user.email }}</span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="auth.logout()">Atsijungti</button>
+      </div>
+    }
+  </div>
+</nav>
+
+<router-outlet />

@@ -1,11 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { Observable, map, tap } from 'rxjs';
+import { FIREBASE_DB_URL } from '../firebase.config';
 import { Company } from '../models/company';
+import { dbErrorMessage } from '../utils/error-messages';
 
 // TODO: Hide in the future
-const COMPANIES_URL =
-  'https://mini-crm-cfc35-default-rtdb.europe-west1.firebasedatabase.app/companies';
+// Protected path: the database rules require a logged-in user here.
+const COMPANIES_URL = `${FIREBASE_DB_URL}/secure/companies`;
 
 @Injectable({ providedIn: 'root' })
 export class CompanyService {
@@ -29,11 +31,17 @@ export class CompanyService {
         this._companies.set(Object.entries(data ?? {}).map(([id, company]) => ({ ...company, id })));
         this._loading.set(false);
       },
-      error: () => {
-        this._error.set('Nepavyko užkrauti duomenų. Patikrinkite ryšį su duomenų baze.');
+      error: (err) => {
+        this._error.set(dbErrorMessage(err, 'Nepavyko užkrauti duomenų.'));
         this._loading.set(false);
       },
     });
+  }
+
+  /** Forgets loaded data, e.g. after logout. */
+  clear(): void {
+    this._companies.set([]);
+    this._error.set(null);
   }
 
   add(company: Company): Observable<Company> {

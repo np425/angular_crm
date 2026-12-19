@@ -1,0 +1,48 @@
+<div class="container my-5" style="max-width: 420px">
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <h1 class="h4 mb-4">{{ mode() === 'login' ? 'Prisijungimas' : 'Registracija' }}</h1>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="mb-3">
+          <label for="auth-email" class="form-label">El. pašto adresas</label>
+          <input id="auth-email" type="email" class="form-control" formControlName="email" autocomplete="email" [class.is-invalid]="invalid('email')" />
+          <div class="invalid-feedback">Įveskite validų el. pašto adresą.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="auth-password" class="form-label">Slaptažodis</label>
+          <input
+            id="auth-password"
+            type="password"
+            class="form-control"
+            formControlName="password"
+            [attr.autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
+            [class.is-invalid]="invalid('password')"
+          />
+          <div class="invalid-feedback">Slaptažodis privalomas, mažiausiai 6 simboliai.</div>
+        </div>
+
+        @if (errorMessage(); as message) {
+          <div class="alert alert-danger" role="alert">{{ message }}</div>
+        }
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="loading()">
+          @if (loading()) {
+            <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+            Palaukite...
+          } @else {
+            {{ mode() === 'login' ? 'Prisijungti' : 'Registruotis' }}
+          }
+        </button>
+      </form>
+
+      <p class="text-center text-muted small mt-3 mb-0">
+        {{ mode() === 'login' ? 'Neturite paskyros?' : 'Jau turite paskyrą?' }}
+        <button type="button" class="btn btn-link btn-sm p-0 align-baseline" (click)="toggleMode()">
+          {{ mode() === 'login' ? 'Registruotis' : 'Prisijungti' }}
+        </button>
+      </p>
+    </div>
+  </div>
+</div>
